@@ -47,7 +47,7 @@ ucoro::awaitable<void> do_calc()
 }
 ```
 
->注意，返回值为 awaitable<void> 的情况下， co_return 可以省去。前提是函数内部必须包含 co_await 指令。也就是说，函数内部必须至少有一个 co_return/co_await。
+>注意，返回值为 ```awaitable<void>``` 的情况下， co_return 可以省去。前提是函数内部必须包含 co_await 指令。也就是说，函数内部必须至少有一个 co_return/co_await。
 
 而调用 do_calc() 的代码，则从
 
