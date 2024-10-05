@@ -121,12 +121,12 @@ async_qtimer_shot 只要使用 executor_awaitable 对 QTimer::singleShot 进行�
 ```cpp
 awaitable<void> async_qtimer_shot(int ms)
 {
-	co_await executor_awaitable<void>([ms](auto continuation) {
-		QTimer::singleShot(ms, [continuation = std::move(continuation)]() mutable
+    co_await executor_awaitable<void>([ms](auto continuation) {
+        QTimer::singleShot(ms, [continuation = std::move(continuation)]() mutable
         {
 			continuation();
-		});
-	});
+        });
+    });
     co_return;
 }
 
@@ -146,7 +146,7 @@ awaitable<int> async_read_qsocket(QTcpSocket* s, void* buffer, int buffer_size)
     auto read_size = co_await executor_awaitable<int>([&context, s, buffer, buffers_size](auto continuation)
     {
         QObject::connect(s, &QIODevice::readyRead, context,
-            [s, &context, buffer, buffers_size]()
+            [s, &context, buffer, buffers_size]() mutable
             {
                 // context 没了，信号和槽自动解绑。
                 // 其实用这个是为了实现一次性 信号连接
